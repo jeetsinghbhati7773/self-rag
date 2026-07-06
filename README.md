@@ -1,6 +1,32 @@
 # Self-RAG (Corrective RAG) Implementation using LangGraph
 
-This repository contains a **Corrective Retrieval-Augmented Generation (CRAG) / Self-RAG** workflow built with **LangGraph** and **LangChain**. The system implements an adaptive querying flow that dynamically decides whether to query a local vector database, evaluate document relevance, perform direct model inference, or fall back to an external search engine (Tavily).
+This repository contains a **Self-RAG** workflow built with **LangGraph** and **LangChain**. The system implements an adaptive querying flow that dynamically decides whether to query a local vector database, evaluate document relevance, perform direct model inference, or fall back to an external search engine (Tavily).
+
+---
+
+## 💡 Why Self-RAG?
+
+Traditional RAG systems always retrieve documents before answering.
+
+Self-RAG improves this process by:
+
+- Deciding whether retrieval is necessary
+- Validating retrieved documents
+- Rewriting failed queries
+- Performing web search when local knowledge is insufficient
+- Reducing hallucinations through context-grounded generation
+
+---
+## ✨ Features
+
+- Adaptive retrieval using LangGraph state transitions
+- Intelligent decision-making for retrieval vs. direct generation
+- FAISS-based semantic search over company documents
+- Hugging Face embeddings for efficient vector representation
+- Automatic query rewriting for failed retrievals
+- Tavily-powered web search fallback
+- Context-grounded response generation to reduce hallucinations
+- LangSmith tracing for debugging, monitoring, and workflow visualization
 
 ---
 
@@ -32,13 +58,35 @@ graph TD
 
 ---
 
-## 🛠️ Technological Stack
 
-- **Orchestration**: [LangGraph](https://langchain-ai.github.io/langgraph/) & [LangChain](https://www.langchain.com/)
-- **LLM**: `llama-3.3-70b-versatile` via [Groq](https://groq.com/)
-- **Embeddings**: `sentence-transformers/all-MiniLM-L6-v2` via Hugging Face Endpoint
-- **Vector Database**: [FAISS](https://github.com/facebookresearch/faiss)
-- **Web Search**: [Tavily Search API](https://tavily.com/)
+## 🛠 Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| Framework | LangGraph |
+| LLM Framework | LangChain |
+| Large Language Model | Groq (Llama-3.3-70B) |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
+| Vector Database | FAISS |
+| Search Engine | Tavily |
+| Observability | LangSmith |
+| Notebook | Jupyter |
+
+---
+
+## 📊 LangSmith Observability
+
+The project integrates **LangSmith** for end-to-end tracing and debugging of the LangGraph workflow.
+
+LangSmith enables:
+
+- Visualizing every node execution within the LangGraph pipeline.
+- Inspecting prompts, model responses, and intermediate states.
+- Measuring latency and token usage.
+- Debugging retrieval failures and query routing decisions.
+- Monitoring the complete execution flow for easier optimization and evaluation.
+
+This significantly simplifies debugging and improves the reliability of the Self-RAG pipeline.
 
 ---
 
