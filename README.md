@@ -46,7 +46,7 @@ graph TD
 
 - `self_rag_web.ipynb`: Jupyter notebook containing the LangGraph pipeline configuration and node execution steps.
 - `documents/`: Folder containing reference company PDF documents used to initialize the vector database.
-- `.env`: Environment variables file containing API keys for Groq, Hugging Face, and Tavily.
+- `.env`: Environment variables file containing API keys for Groq, Hugging Face, Tavily, and LangSmith tracing.
 - `.gitignore`: Standard ignore patterns to prevent virtual environments (`.venv`) and credentials (`.env`) from being committed.
 
 ---
@@ -72,6 +72,12 @@ graph TD
    HF_TOKEN="your_hugging_face_token"
    GROQ_API_KEY="your_groq_api_key"
    TAVILY_API_KEY="your_tavily_api_key"
+
+   # Optional: LangSmith Tracing & Observability
+   LANGCHAIN_TRACING_V2=true
+   LANGCHAIN_ENDPOINT="https://api.smith.langchain.com"
+   LANGCHAIN_API_KEY="your_langsmith_api_key"
+   LANGCHAIN_PROJECT="self-rag"
    ```
 
 4. **Run the Notebook**:
